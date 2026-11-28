@@ -18,6 +18,6 @@ Docs: [TradingView ticker tape widget](https://www.tradingview.com/widget-docs/w
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/pages.yml`, which publishes the repo root to GitHub Pages. In the repo settings under Pages, the source has to be set to GitHub Actions once. The site then lives at https://ishaanman7898.github.io/portfolio/.
+Every push to `main` runs `.github/workflows/pages.yml`, which publishes the repo root to GitHub Pages. In the repo settings under Pages, the source has to be set to GitHub Actions once. The site then lives at https://ishaanmanoor.github.io/portfolio/.
 
 Docs: [Publishing with a custom GitHub Actions workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)

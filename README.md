@@ -8,7 +8,7 @@ Personal portfolio for Ishaan Manoor. It is a single static page with no build s
 
 ## Editing
 
-Jobs are `<article class="job">` blocks. Open source projects live in the `PROJECTS` list in `script.js` and show one at a time in the full width rotator. Education entries are `<article class="edu-card">` blocks, and skills are `<li>` chips inside each `.skill-group`. Copy one and change the text to add a new entry. To add your photo, replace the contents of the `.slot.photo` box with an `<img>`. After changing `style.css` or `script.js`, bump the `?v=` number on their tags in `index.html` so browsers fetch the new file instead of a cached one.
+Jobs are `<article class="job">` blocks. Open source projects are `.lg-row` blocks in the table under `#work`. Set `data-repo` to the GitHub `owner/name` and the script refreshes the star count and last commit date from the GitHub API when the page loads. The numbers written in the HTML are the fallback if that request fails. Visitors can sort the table by name, stars, or last commit. Education entries are `<article class="edu-card">` blocks, and skills are `<li>` chips inside each `.skill-group`. Copy one and change the text to add a new entry. The portrait is `portrait.webp`. The page width is set by `--max` in `style.css`, and the nav lines up with it. After changing `style.css` or `script.js`, bump the `?v=` number on their tags in `index.html` so browsers fetch the new file instead of a cached one.
 
 ## Running locally
 

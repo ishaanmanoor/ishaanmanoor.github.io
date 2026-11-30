@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body id="top">
@@ -159,46 +159,92 @@
 </section>
 
 <section id="work" class="wrap section">
-  <h2 class="reveal">Open source work</h2>
-  <div class="rotator reveal" id="rotator">
-    <article class="card">
-      <svg class="icon" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M2 2v22h22M6 17l5-6 4 4 7-8" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-      <p class="label" data-count></p>
-      <h3 data-name></h3>
-      <p class="body" data-desc></p>
-      <p class="label" data-meta></p>
-      <a class="repo" data-link target="_blank" rel="noopener">View on GitHub
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1.5 7h10.5M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
-      </a>
-    </article>
-    <div class="rot-ctrl">
-      <button type="button" data-prev aria-label="Previous project">←</button>
-      <div class="dots" data-dots></div>
-      <button type="button" data-next aria-label="Next project">→</button>
+  <div class="work-head reveal">
+    <h2>Open source work</h2>
+    <p class="body">Most of my code lives in <a href="https://github.com/MeridianAlgo" target="_blank" rel="noopener">MeridianAlgo</a>, the open-source group I co-founded in 2024. Star counts and commit dates come straight from GitHub. Click a column to sort.</p>
+  </div>
+  <div class="ledger reveal" role="table" aria-label="Open source projects">
+    <div class="lg-head" role="row">
+      <div role="columnheader" aria-sort="none"><button type="button" data-sort="name">Project</button></div>
+      <div role="columnheader">What it does</div>
+      <div role="columnheader">Language</div>
+      <div role="columnheader" aria-sort="descending"><button type="button" data-sort="stars">Stars</button></div>
+      <div role="columnheader" aria-sort="none"><button type="button" data-sort="updated">Last commit</button></div>
     </div>
-    <noscript><a class="repo" href="https://github.com/MeridianAlgo">Open source work on GitHub</a></noscript>
+    <div class="lg-body" role="rowgroup">
+      <div class="lg-row" role="row" data-repo="MeridianAlgo/Learn-Quant" data-name="learn-quant" data-stars="135" data-updated="2026-11-06">
+        <div class="lg-name" role="cell"><a href="https://github.com/MeridianAlgo/Learn-Quant" target="_blank" rel="noopener" class="notranslate" translate="no">Learn-Quant</a></div>
+        <div class="lg-desc" role="cell">Quant finance utilities in Python and JavaScript, commented line by line so beginners can follow along.</div>
+        <div class="lg-lang" role="cell"><i class="dot python"></i>Python</div>
+        <div class="lg-stars notranslate" role="cell" translate="no">135</div>
+        <div class="lg-date notranslate" role="cell" translate="no">Nov 2026</div>
+      </div>
+      <div class="lg-row" role="row" data-repo="MeridianAlgo/AraAI" data-name="araai" data-stars="20" data-updated="2026-08-20">
+        <div class="lg-name" role="cell"><a href="https://github.com/MeridianAlgo/AraAI" target="_blank" rel="noopener" class="notranslate" translate="no">AraAI</a></div>
+        <div class="lg-desc" role="cell">Machine learning for stock volatility prediction, trend forecasting, and portfolio optimization.</div>
+        <div class="lg-lang" role="cell"><i class="dot python"></i>Python</div>
+        <div class="lg-stars notranslate" role="cell" translate="no">20</div>
+        <div class="lg-date notranslate" role="cell" translate="no">Aug 2026</div>
+      </div>
+      <div class="lg-row" role="row" data-repo="MeridianAlgo/Cryptvault" data-name="cryptvault" data-stars="14" data-updated="2026-08-03">
+        <div class="lg-name" role="cell"><a href="https://github.com/MeridianAlgo/Cryptvault" target="_blank" rel="noopener" class="notranslate" translate="no">Cryptvault</a></div>
+        <div class="lg-desc" role="cell">Crypto analysis with ML price predictions, 50+ chart pattern detectors, and charts right in the terminal.</div>
+        <div class="lg-lang" role="cell"><i class="dot python"></i>Python</div>
+        <div class="lg-stars notranslate" role="cell" translate="no">14</div>
+        <div class="lg-date notranslate" role="cell" translate="no">Aug 2026</div>
+      </div>
+      <div class="lg-row" role="row" data-repo="MeridianAlgo/Pine-A-Script" data-name="pine-a-script" data-stars="11" data-updated="2026-06-30">
+        <div class="lg-name" role="cell"><a href="https://github.com/MeridianAlgo/Pine-A-Script" target="_blank" rel="noopener" class="notranslate" translate="no">Pine-A-Script</a></div>
+        <div class="lg-desc" role="cell">Converts TradingView Pine Script indicators (v5 and early v6) into JavaScript that runs on Node.js.</div>
+        <div class="lg-lang" role="cell"><i class="dot javascript"></i>JavaScript</div>
+        <div class="lg-stars notranslate" role="cell" translate="no">11</div>
+        <div class="lg-date notranslate" role="cell" translate="no">Jun 2026</div>
+      </div>
+      <div class="lg-row" role="row" data-repo="MeridianAlgo/FinAI" data-name="finai" data-stars="8" data-updated="2026-11-30">
+        <div class="lg-name" role="cell"><a href="https://github.com/MeridianAlgo/FinAI" target="_blank" rel="noopener" class="notranslate" translate="no">FinAI</a></div>
+        <div class="lg-desc" role="cell">Research toward our own language model for finance questions and market chat.</div>
+        <div class="lg-lang" role="cell"><i class="dot python"></i>Python</div>
+        <div class="lg-stars notranslate" role="cell" translate="no">8</div>
+        <div class="lg-date notranslate" role="cell" translate="no">Nov 2026</div>
+      </div>
+      <div class="lg-row" role="row" data-repo="MeridianAlgo/FinDB" data-name="findb" data-stars="2" data-updated="2026-08-13">
+        <div class="lg-name" role="cell"><a href="https://github.com/MeridianAlgo/FinDB" target="_blank" rel="noopener" class="notranslate" translate="no">FinDB</a></div>
+        <div class="lg-desc" role="cell">Pulls financial data from several sources into one database that refreshes itself every day.</div>
+        <div class="lg-lang" role="cell"><i class="dot python"></i>Python</div>
+        <div class="lg-stars notranslate" role="cell" translate="no">2</div>
+        <div class="lg-date notranslate" role="cell" translate="no">Aug 2026</div>
+      </div>
+      <div class="lg-row" role="row" data-repo="MeridianAlgo/UniGroth" data-name="unigroth" data-stars="1" data-updated="2026-11-13">
+        <div class="lg-name" role="cell"><a href="https://github.com/MeridianAlgo/UniGroth" target="_blank" rel="noopener" class="notranslate" translate="no">UniGroth</a></div>
+        <div class="lg-desc" role="cell">A Rust implementation of Groth16, the zero-knowledge proof system.</div>
+        <div class="lg-lang" role="cell"><i class="dot rust"></i>Rust</div>
+        <div class="lg-stars notranslate" role="cell" translate="no">1</div>
+        <div class="lg-date notranslate" role="cell" translate="no">Nov 2026</div>
+      </div>
+      <div class="lg-row" role="row" data-repo="MeridianAlgo/TickerAtlas" data-name="tickeratlas" data-stars="0" data-updated="2026-11-29">
+        <div class="lg-name" role="cell"><a href="https://github.com/MeridianAlgo/TickerAtlas" target="_blank" rel="noopener" class="notranslate" translate="no">TickerAtlas</a></div>
+        <div class="lg-desc" role="cell">Every listed stock in the world in one regularly refreshed list, exported in common formats.</div>
+        <div class="lg-lang" role="cell"><i class="dot python"></i>Python</div>
+        <div class="lg-stars notranslate" role="cell" translate="no">0</div>
+        <div class="lg-date notranslate" role="cell" translate="no">Nov 2026</div>
+      </div>
+      <div class="lg-row" role="row" data-repo="MeridianAlgo/Interlink" data-name="interlink" data-stars="0" data-updated="2026-11-14">
+        <div class="lg-name" role="cell"><a href="https://github.com/MeridianAlgo/Interlink" target="_blank" rel="noopener" class="notranslate" translate="no">Interlink</a></div>
+        <div class="lg-desc" role="cell">A protocol for passing data between blockchains, checked with zero-knowledge proofs.</div>
+        <div class="lg-lang" role="cell"><i class="dot rust"></i>Rust</div>
+        <div class="lg-stars notranslate" role="cell" translate="no">0</div>
+        <div class="lg-date notranslate" role="cell" translate="no">Nov 2026</div>
+      </div>
+      <div class="lg-row" role="row" data-repo="MeridianAlgo-Developer/LiteLayer" data-name="litelayer" data-stars="0" data-updated="2026-11-06">
+        <div class="lg-name" role="cell"><a href="https://github.com/MeridianAlgo-Developer/LiteLayer" target="_blank" rel="noopener" class="notranslate" translate="no">LiteLayer</a></div>
+        <div class="lg-desc" role="cell">A lightweight, secure storage layer for self-hosted NAS boxes.</div>
+        <div class="lg-lang" role="cell"><i class="dot python"></i>Python</div>
+        <div class="lg-stars notranslate" role="cell" translate="no">0</div>
+        <div class="lg-date notranslate" role="cell" translate="no">Nov 2026</div>
+      </div>
+    </div>
   </div>
-  <h2 class="reveal skills-head">Research &amp; projects</h2>
-  <div class="cards">
-    <article class="card reveal">
-      <svg class="icon" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M4 13h18M13 4l9 9-9 9" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-      <p class="label">Rust · MIT</p>
-      <h3>Interlink</h3>
-      <p class="body">Interoperability protocol bridging blockchain ecosystems with zero-knowledge proofs.</p>
-      <a class="repo" href="https://github.com/MeridianAlgo/Interlink" target="_blank" rel="noopener">View on GitHub
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1.5 7h10.5M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
-      </a>
-    </article>
-    <article class="card reveal">
-      <svg class="icon" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M13 2l9 5v12l-9 5-9-5V7z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-      <p class="label">Rust</p>
-      <h3>UniGroth</h3>
-      <p class="body">A Rust implementation of the Groth16 zkSNARK — faster, safer, more adaptable.</p>
-      <a class="repo" href="https://github.com/MeridianAlgo/UniGroth" target="_blank" rel="noopener">View on GitHub
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1.5 7h10.5M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
-      </a>
-    </article>
-  </div>
+  <a class="more" href="https://github.com/MeridianAlgo" target="_blank" rel="noopener">See every MeridianAlgo repository on GitHub</a>
 </section>
 
 <section id="about" class="wrap section">
@@ -261,6 +307,6 @@
 </a>
 
 <script src="i18n.js?v=2"></script>
-<script src="script.js?v=13"></script>
+<script src="script.js?v=14"></script>
 </body>
 </html>

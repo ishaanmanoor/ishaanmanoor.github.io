@@ -8,60 +8,54 @@ const io = new IntersectionObserver(entries => {
 }, { rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-// Open source projects shown in the rotating showcase.
-const GH = 'https://github.com/MeridianAlgo/';
-const PROJECTS = [
-  ['Learn-Quant', 'The utilities behind our programs, commented line by line so beginners can follow them.', 'Python'],
-  ['AraAI', 'Stock volatility prediction, market trend forecasting, and portfolio optimization.', 'Python'],
-  ['FinAI', 'Our in-house LLM research, aimed at finance-based chat and financial requests.', 'Python'],
-  ['Cryptvault', 'Cryptocurrency analysis with ML predictions, 50+ pattern recognition, and terminal charting.', 'Python · BSD 3-Clause'],
-  ['FinDB', 'Multi-source financial data scraper and database, updated automatically every day.', 'Python · MIT'],
-  ['No-Ticker-Left-Behind', 'Every ticker for every world stock, refreshed regularly and exported in common formats.', 'Python'],
-  ['LiteLayer', 'A lightweight, secure storage layer for self-hosted NAS.', 'Python']
-];
+// Open source table: sortable columns, with stars and commit dates refreshed from GitHub.
+const ledger = document.querySelector('.ledger');
+if (ledger) {
+  const body = ledger.querySelector('.lg-body');
+  const rows = () => [...body.children];
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  let sortKey = 'stars';
 
-const tr = s => (window.I18N ? I18N.tr(s) : s);
-const rot = document.getElementById('rotator');
-if (rot) {
-  const card = rot.querySelector('.card');
-  const dots = rot.querySelector('[data-dots]');
-  const q = s => card.querySelector(s);
-  const pad = n => String(n).padStart(2, '0');
-  let i = 0, timer;
+  function sort(key) {
+    sortKey = key;
+    const cmp = {
+      name: (x, y) => x.dataset.name.localeCompare(y.dataset.name),
+      stars: (x, y) => y.dataset.stars - x.dataset.stars || y.dataset.updated.localeCompare(x.dataset.updated),
+      updated: (x, y) => y.dataset.updated.localeCompare(x.dataset.updated)
+    }[key];
+    rows().sort(cmp).forEach(r => body.appendChild(r));
+    ledger.querySelectorAll('[data-sort]').forEach(b => {
+      b.parentNode.setAttribute('aria-sort', b.dataset.sort === key ? (key === 'name' ? 'ascending' : 'descending') : 'none');
+    });
+  }
+  ledger.querySelectorAll('[data-sort]').forEach(b => b.addEventListener('click', () => sort(b.dataset.sort)));
 
-  PROJECTS.forEach((_, n) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.setAttribute('aria-label', 'Project ' + (n + 1));
-    b.addEventListener('click', () => { show(n); restart(); });
-    dots.appendChild(b);
-  });
+  function apply(repos) {
+    const byName = new Map(repos.map(r => [r.full_name.toLowerCase(), r]));
+    rows().forEach(row => {
+      const r = byName.get(row.dataset.repo.toLowerCase());
+      if (!r) return;
+      row.dataset.stars = r.stargazers_count;
+      row.dataset.updated = r.pushed_at.slice(0, 10);
+      row.querySelector('.lg-stars').textContent = r.stargazers_count;
+      const d = new Date(r.pushed_at);
+      row.querySelector('.lg-date').textContent = MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+    });
+    sort(sortKey);
+  }
 
-  function render() {
-    const [name, desc, meta] = PROJECTS[i];
-    q('[data-count]').textContent = pad(i + 1) + ' / ' + pad(PROJECTS.length) + ' · ' + tr('Open source');
-    q('[data-name]').textContent = name;
-    q('[data-desc]').textContent = tr(desc);
-    q('[data-meta]').textContent = meta;
-    q('[data-link]').href = GH + name;
-    [...dots.children].forEach((d, n) => d.classList.toggle('on', n === i));
-  }
-  function show(n) {
-    i = (n + PROJECTS.length) % PROJECTS.length;
-    card.classList.add('swap');
-    setTimeout(() => { render(); card.classList.remove('swap'); }, 250);
-  }
-  function restart() {
-    clearInterval(timer);
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show(i + 1), 5000);
-  }
-  rot.querySelector('[data-prev]').addEventListener('click', () => { show(i - 1); restart(); });
-  rot.querySelector('[data-next]').addEventListener('click', () => { show(i + 1); restart(); });
-  rot.addEventListener('mouseenter', () => clearInterval(timer));
-  rot.addEventListener('mouseleave', restart);
-  render();
-  restart();
-  window.addEventListener('langchange', render);
+  // One request per org; cached for the visit so the 60 per hour GitHub API limit is never a problem.
+  const orgs = [...new Set(rows().map(r => r.dataset.repo.split('/')[0]))];
+  const cached = sessionStorage.getItem('repos');
+  if (cached) apply(JSON.parse(cached));
+  else Promise.all(orgs.map(o => fetch('https://api.github.com/users/' + o + '/repos?per_page=100&type=owner').then(r => (r.ok ? r.json() : []))))
+    .then(lists => {
+      const repos = lists.flat().map(r => ({ full_name: r.full_name, stargazers_count: r.stargazers_count, pushed_at: r.pushed_at }));
+      if (!repos.length) return;
+      sessionStorage.setItem('repos', JSON.stringify(repos));
+      apply(repos);
+    })
+    .catch(() => {});
 }
 
 // Update the tab title to match the section in view.

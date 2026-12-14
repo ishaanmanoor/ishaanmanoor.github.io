@@ -1,12 +1,21 @@
 {
   "name": "portfolio",
+  "version": "1.0.0",
   "private": true,
-  "description": "Static portfolio site. No build step; the repo root is what gets published.",
+  "description": "Ishaan Manoor's portfolio. A static site with no build step; the repo root is what gets published.",
+  "homepage": "https://ishaanmanoor.github.io/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ishaanmanoor/ishaanmanoor.github.io.git"
+  },
+  "bugs": "https://github.com/ishaanmanoor/ishaanmanoor.github.io/issues",
+  "license": "MIT",
+  "author": "Ishaan Manoor",
   "scripts": {
-    "lint": "eslint . \u0026\u0026 stylelint style.css \u0026\u0026 html-validate index.html",
+    "lint": "eslint . && stylelint style.css && html-validate index.html 404.html",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run format:check \u0026\u0026 npm run lint"
+    "check": "npm run format:check && npm run lint"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

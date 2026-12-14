@@ -47,7 +47,8 @@ jobs:
             --exclude=package.json \
             --exclude=package-lock.json \
             --exclude=eslint.config.mjs \
-            --exclude=README.md \
+            --exclude='*.md' \
+            --exclude=LICENSE \
             ./ _site/
       - uses: actions/upload-pages-artifact@v3
         with:

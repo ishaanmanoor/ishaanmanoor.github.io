@@ -20,10 +20,6 @@ Docs: [TradingView ticker tape widget](https://www.tradingview.com/widget-docs/w
 
 Run `npm install` once, then `npm run check` to run everything CI runs. `npm run format` rewrites files with Prettier. `npm run lint` runs ESLint on the scripts, Stylelint on `style.css`, and html-validate on `index.html`.
 
-## The portrait
-
-`portrait.webp` is deliberately a 44 by 52 pixel version of the photo, scaled up with `image-rendering: pixelated`, so the repo and the live site never contain a recognizable picture. Keep the original outside the repo.
-
 ## Deployment
 
 Every push to `main` runs `.github/workflows/pages.yml`. It runs `npm run check` first and, if that passes, publishes the site files (not the tooling) to GitHub Pages. Pull requests run the check only. In the repo settings under Pages, the source has to be set to GitHub Actions once. The site lives at https://ishaanmanoor.github.io/.

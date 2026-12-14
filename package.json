@@ -12,7 +12,7 @@
   "license": "MIT",
   "author": "Ishaan Manoor",
   "scripts": {
-    "lint": "eslint . && stylelint style.css && html-validate index.html 404.html",
+    "lint": "eslint . && stylelint site/assets/css/style.css && html-validate site/index.html site/404.html",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "npm run format:check && npm run lint"

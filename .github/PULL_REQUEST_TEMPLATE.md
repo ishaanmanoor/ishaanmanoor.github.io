@@ -5,5 +5,5 @@
 ## Checklist
 
 - [ ] `npm run check` passes
-- [ ] If I changed `style.css` or `script.js`, I bumped the `?v=` number in `index.html`
+- [ ] If I changed anything under `site/assets/`, I bumped the `?v=` number in `site/index.html`
 - [ ] I checked the page on a narrow (phone) width

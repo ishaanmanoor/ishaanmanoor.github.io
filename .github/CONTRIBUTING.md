@@ -16,7 +16,7 @@ There is no build step. You need Node 22 or newer for the checks.
 
 ```sh
 npm install
-python3 -m http.server   # or open index.html directly
+python3 -m http.server --directory site
 ```
 
 ## Before opening a pull request
@@ -27,6 +27,6 @@ npm run check
 
 That runs Prettier, ESLint, Stylelint and html-validate, the same as CI. A pull request cannot be merged until the `check` job passes. `npm run format` fixes formatting for you.
 
-Keep the change small and focused. If you change `style.css` or `script.js`, bump the `?v=` number on their tags in `index.html` so browsers fetch the new file.
+Keep the change small and focused. If you change the CSS, JS, images or icons under `site/assets/`, bump the `?v=` number on their tags in `site/index.html` so browsers fetch the new file.
 
-By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Contributions to the code are covered by the [MIT license](LICENSE).
+By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Contributions to the code are covered by the [MIT license](../LICENSE). My photo, resume and written content are not open to reuse; see [LICENSE-CONTENT.md](../LICENSE-CONTENT.md).

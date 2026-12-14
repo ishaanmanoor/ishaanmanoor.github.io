@@ -5,7 +5,7 @@ export default [
   { ignores: ['node_modules/'] },
   js.configs.recommended,
   {
-    files: ['*.js'],
+    files: ['site/**/*.js'],
     languageOptions: {
       sourceType: 'script',
       globals: { ...globals.browser, google: 'readonly' },

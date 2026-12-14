@@ -16,8 +16,16 @@ Open `index.html` in a browser, or serve the folder with any static server such 
 
 Docs: [TradingView ticker tape widget](https://www.tradingview.com/widget-docs/widgets/tickers/ticker-tape/), [Python http.server](https://docs.python.org/3/library/http.server.html)
 
+## Linting and formatting
+
+Run `npm install` once, then `npm run check` to run everything CI runs. `npm run format` rewrites files with Prettier. `npm run lint` runs ESLint on the scripts, Stylelint on `style.css`, and html-validate on `index.html`.
+
+## The portrait
+
+`portrait.webp` is deliberately a 44 by 52 pixel version of the photo, scaled up with `image-rendering: pixelated`, so the repo and the live site never contain a recognizable picture. Keep the original outside the repo.
+
 ## Deployment
 
-Every push to `main` runs `.github/workflows/pages.yml`, which publishes the repo root to GitHub Pages. In the repo settings under Pages, the source has to be set to GitHub Actions once. The site then lives at https://ishaanmanoor.github.io/portfolio/.
+Every push to `main` runs `.github/workflows/pages.yml`. It runs `npm run check` first and, if that passes, publishes the site files (not the tooling) to GitHub Pages. Pull requests run the check only. In the repo settings under Pages, the source has to be set to GitHub Actions once. The site lives at https://ishaanmanoor.github.io/.
 
 Docs: [Publishing with a custom GitHub Actions workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)

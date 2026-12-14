@@ -1,326 +1,693 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home | Ishaan Manoor</title>
-<meta name="description" content="A personal portfolio exploring the intersection of financial thinking and data science.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700&display=swap" rel="stylesheet">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="style.css?v=26">
-<script>document.documentElement.classList.add('js')</script>
-</head>
-<body id="top">
-
-<div class="lang-bar notranslate" id="langBar" translate="no" hidden>
-  <span data-lang-msg></span>
-  <button type="button" data-lang-back>← Back to English</button>
-</div>
-<div id="gt-container" class="notranslate" aria-hidden="true"></div>
-
-<header class="wrap nav">
-  <a href="#top" class="brand">Ishaan Manoor</a>
-  <nav>
-    <a href="#experience">Experience</a>
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-    <div class="resume-menu" id="resumeMenu">
-      <button type="button" class="resume-btn" aria-haspopup="true" aria-expanded="false">Resume</button>
-      <div class="resume-pop" role="menu">
-        <a role="menuitem" href="resume.pdf" target="_blank" rel="noopener">View</a>
-        <a role="menuitem" href="resume.pdf" download="Ishaan-Manoor-Resume.pdf">Download</a>
-      </div>
-    </div>
-  </nav>
-</header>
-
-<main>
-
-<section class="wrap hero">
-  <div class="hero-copy reveal">
-    <p class="label accent">Investing + Technology + Education</p>
-    <h1>Hi, I’m Ishaan. <span class="emoji">👋</span></h1>
-    <p class="sub">Curious about markets. Excited to build.</p>
-    <p class="body">Finance student at Gies, obsessed with markets and how businesses create value. I build tools that make investing and data easier to understand.</p>
-    <a class="btn" href="#work">Explore my work
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 3l8 8M11 4.5V11H4.5" stroke="currentColor" stroke-width="1.6"/></svg>
-    </a>
-  </div>
-  <div class="photo reveal">
-    <img src="portrait.webp" width="528" height="624" alt="Portrait of Ishaan Manoor">
-  </div>
-</section>
-
-<div class="ticker notranslate" translate="no">
-  <div class="tradingview-widget-container">
-    <div class="tradingview-widget-container__widget"></div>
-    <script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-    {
-      "symbols": [
-        {"proName": "FOREXCOM:SPXUSD", "title": "S&P 500"},
-        {"proName": "FOREXCOM:NSXUSD", "title": "Nasdaq 100"},
-        {"proName": "AMEX:DIA", "title": "Dow Jones ETF"},
-        {"proName": "NASDAQ:AAPL", "title": "Apple"},
-        {"proName": "NASDAQ:NVDA", "title": "Nvidia"},
-        {"proName": "NASDAQ:MSFT", "title": "Microsoft"},
-        {"proName": "NASDAQ:GOOGL", "title": "Alphabet"},
-        {"proName": "NASDAQ:AMZN", "title": "Amazon"},
-        {"proName": "NASDAQ:META", "title": "Meta"},
-        {"proName": "NASDAQ:TSLA", "title": "Tesla"},
-        {"proName": "NYSE:JPM", "title": "JPMorgan"},
-        {"proName": "NYSE:GS", "title": "Goldman Sachs"},
-        {"proName": "NYSE:BRK.B", "title": "Berkshire"},
-        {"proName": "NYSE:V", "title": "Visa"},
-        {"proName": "NASDAQ:COST", "title": "Costco"},
-        {"proName": "NYSE:KO", "title": "Coca-Cola"},
-        {"proName": "NYSE:DIS", "title": "Disney"},
-        {"proName": "NASDAQ:NFLX", "title": "Netflix"},
-        {"proName": "BITSTAMP:BTCUSD", "title": "Bitcoin"},
-        {"proName": "BITSTAMP:ETHUSD", "title": "Ethereum"}
-      ],
-      "showSymbolLogo": true,
-      "isTransparent": true,
-      "displayMode": "adaptive",
-      "colorTheme": "light",
-      "locale": "en"
-    }
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home | Ishaan Manoor</title>
+    <meta
+      name="description"
+      content="A personal portfolio exploring the intersection of financial thinking and data science."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://s3.tradingview.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
+    <link rel="manifest" href="site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="stylesheet" href="style.css?v=27" />
+    <script>
+      document.documentElement.classList.add('js');
     </script>
-  </div>
-</div>
-
-<section id="experience" class="wrap section">
-  <h2 class="reveal">Experience</h2>
-  <div class="jobs" hidden>
-    <!-- Details shown in the popup when a timeline bar is clicked. To add photos, put <div class="job-photos"><img src="photos/example.jpg" alt=""></div> inside an article. -->
-
-  <article class="job reveal" data-start="2026-09" data-end="present">
-    <p class="label">Sep 2026 — Present</p>
-    <div>
-      <h3>Financial Analyst</h3>
-      <a class="org" href="https://linkedin.com/in/ishaan-manoor" target="_blank" rel="noopener">Macro Investing Association · Urbana, IL</a>
-      <p class="body">Research three rotating security types weekly across commodity futures, options strategies, and cryptocurrency. Develop trade theses from macro conditions and market analysis, executing up to five simultaneous trades.</p>
+  </head>
+  <body id="top">
+    <div class="lang-bar notranslate" id="langBar" translate="no" hidden>
+      <span data-lang-msg></span>
+      <button type="button" data-lang-back>← Back to English</button>
     </div>
-  </article>
+    <div id="gt-container" class="notranslate" aria-hidden="true"></div>
 
-  <article class="job reveal" data-start="2026-09" data-end="present">
-    <p class="label">Sep 2026 — Present</p>
-    <div>
-      <h3>Analyst</h3>
-      <a class="org" href="https://linkedin.com/in/ishaan-manoor" target="_blank" rel="noopener">Venture Capital Association · Urbana, IL</a>
-      <p class="body">Selected through a competitive process with roughly a 25% acceptance rate. Train in startup evaluation, market analysis, and investor-style thinking while researching industries and early-stage companies.</p>
-    </div>
-  </article>
+    <header class="wrap nav">
+      <a href="#top" class="brand">Ishaan Manoor</a>
+      <nav aria-label="Primary">
+        <a href="#experience">Experience</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <div class="resume-menu" id="resumeMenu">
+          <button type="button" class="resume-btn" aria-haspopup="true" aria-expanded="false">
+            Resume
+          </button>
+          <div class="resume-pop" role="menu">
+            <a role="menuitem" href="resume.pdf" target="_blank" rel="noopener">View</a>
+            <a role="menuitem" href="resume.pdf" download="Ishaan-Manoor-Resume.pdf">Download</a>
+          </div>
+        </div>
+      </nav>
+    </header>
 
-  <article class="job reveal" data-start="2026-03" data-end="2026-07">
-    <p class="label">Mar 2026 — Jul 2026</p>
-    <div>
-      <h3>Code Sensei / Code Instructor</h3>
-      <a class="org" href="https://www.codeninjas.com/" target="_blank" rel="noopener">Code Ninjas · Naperville, IL</a>
-      <p class="body">Mentored 50+ students weekly, ages 7–14, in coding and game development. Tailored programming instruction to individual skill levels, strengthened problem-solving skills, and delivered 10 regular parent progress updates each week.</p>
-    </div>
-  </article>
+    <main>
+      <section class="wrap hero">
+        <div class="hero-copy reveal">
+          <p class="label accent">Investing + Technology + Education</p>
+          <h1>Hi, I’m Ishaan. <span class="emoji">👋</span></h1>
+          <p class="sub">Curious about markets. Excited to build.</p>
+          <p class="body">
+            Finance student at Gies, obsessed with markets and how businesses create value. I build
+            tools that make investing and data easier to understand.
+          </p>
+          <a class="btn" href="#work"
+            >Explore my work
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3 3l8 8M11 4.5V11H4.5" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+          </a>
+        </div>
+        <div class="photo reveal">
+          <img
+            src="portrait.webp?v=2"
+            width="44"
+            height="52"
+            fetchpriority="high"
+            alt="Pixelated portrait of Ishaan Manoor"
+          />
+        </div>
+      </section>
 
-  <article class="job reveal" data-start="2025-06" data-end="2025-08">
-    <p class="label">Jun 2025 — Aug 2025</p>
-    <div>
-      <h3>Finance &amp; Accounts Intern</h3>
-      <a class="org" href="https://itriangle.in/" target="_blank" rel="noopener">iTriangle Infotech · Bengaluru, India</a>
-      <p class="body">Built monthly expense reports covering 200+ transactions across 8–10 departments and flagged cost-saving opportunities within a $15,000 discretionary budget. Analyzed COGS and cash flow for annual planning and reduced manual reporting time by about 25% through automation.</p>
-    </div>
-  </article>
+      <div class="ticker notranslate" translate="no">
+        <div class="tradingview-widget-container">
+          <div class="tradingview-widget-container__widget"></div>
+          <script
+            src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js"
+            async
+          >
+            {
+              "symbols": [
+                {"proName": "FOREXCOM:SPXUSD", "title": "S&P 500"},
+                {"proName": "FOREXCOM:NSXUSD", "title": "Nasdaq 100"},
+                {"proName": "AMEX:DIA", "title": "Dow Jones ETF"},
+                {"proName": "NASDAQ:AAPL", "title": "Apple"},
+                {"proName": "NASDAQ:NVDA", "title": "Nvidia"},
+                {"proName": "NASDAQ:MSFT", "title": "Microsoft"},
+                {"proName": "NASDAQ:GOOGL", "title": "Alphabet"},
+                {"proName": "NASDAQ:AMZN", "title": "Amazon"},
+                {"proName": "NASDAQ:META", "title": "Meta"},
+                {"proName": "NASDAQ:TSLA", "title": "Tesla"},
+                {"proName": "NYSE:JPM", "title": "JPMorgan"},
+                {"proName": "NYSE:GS", "title": "Goldman Sachs"},
+                {"proName": "NYSE:BRK.B", "title": "Berkshire"},
+                {"proName": "NYSE:V", "title": "Visa"},
+                {"proName": "NASDAQ:COST", "title": "Costco"},
+                {"proName": "NYSE:KO", "title": "Coca-Cola"},
+                {"proName": "NYSE:DIS", "title": "Disney"},
+                {"proName": "NASDAQ:NFLX", "title": "Netflix"},
+                {"proName": "BITSTAMP:BTCUSD", "title": "Bitcoin"},
+                {"proName": "BITSTAMP:ETHUSD", "title": "Ethereum"}
+              ],
+              "showSymbolLogo": true,
+              "isTransparent": true,
+              "displayMode": "adaptive",
+              "colorTheme": "light",
+              "locale": "en"
+            }
+          </script>
+        </div>
+      </div>
 
-  <article class="job reveal" data-start="2024-01" data-end="present">
-    <p class="label">Jan 2024 — Present</p>
-    <div>
-      <h3>Co-Founder</h3>
-      <a class="org" href="https://linkedin.com/in/ishaan-manoor" target="_blank" rel="noopener">MeridianAlgo · Remote</a>
-      <p class="body">Lead open-source Python and JavaScript libraries implementing 5+ portfolio and risk models. Run financial literacy workshops on budgeting, investing, and debt avoidance with schools and youth groups.</p>
-    </div>
-  </article>
+      <section id="experience" class="wrap section">
+        <h2 class="reveal">Experience</h2>
+        <div class="jobs" hidden>
+          <!-- Details shown in the popup when a timeline bar is clicked. To add photos, put <div class="job-photos"><img src="photos/example.jpg" alt=""></div> inside an article. -->
 
-  <article class="job reveal" data-start="2023-01" data-end="2023-07">
-    <p class="label">Jan 2023 — Jul 2023</p>
-    <div>
-      <h3>Instructor</h3>
-      <a class="org" href="https://linkedin.com/in/ishaan-manoor" target="_blank" rel="noopener">STEMshala Enrichment Center · Illinois</a>
-      <p class="body">Taught Math, Science, Language Arts, and History through personalized sessions. Built curriculum-aligned lesson plans with differentiated instruction and encouraged critical thinking and problem-solving.</p>
-    </div>
-  </article>
-  </div>
-</section>
+          <article class="job reveal" data-start="2026-09" data-end="present">
+            <p class="label">Sep 2026 — Present</p>
+            <div>
+              <h3>Financial Analyst</h3>
+              <a
+                class="org"
+                href="https://linkedin.com/in/ishaan-manoor"
+                target="_blank"
+                rel="noopener"
+                >Macro Investing Association · Urbana, IL</a
+              >
+              <p class="body">
+                Research three rotating security types weekly across commodity futures, options
+                strategies, and cryptocurrency. Develop trade theses from macro conditions and
+                market analysis, executing up to five simultaneous trades.
+              </p>
+            </div>
+          </article>
 
-<section id="work" class="wrap section">
-  <div class="work-head reveal">
-    <h2>Open source work</h2>
-    <p class="body">My own projects live on <a href="https://github.com/ishaanmanoor" target="_blank" rel="noopener">my GitHub</a>, and the rest come from <a href="https://github.com/MeridianAlgo" target="_blank" rel="noopener">MeridianAlgo</a>, the open-source group I co-founded in 2024. Star counts and commit dates come straight from GitHub. Click a column to sort.</p>
-  </div>
-  <div class="ledger reveal" role="table" aria-label="Open source projects">
-    <div class="lg-head" role="row">
-      <div role="columnheader" aria-sort="none"><button type="button" data-sort="name">Project</button></div>
-      <div role="columnheader">What it does</div>
-      <div role="columnheader">Language</div>
-      <div role="columnheader" aria-sort="descending"><button type="button" data-sort="stars">Stars</button></div>
-      <div role="columnheader" aria-sort="none"><button type="button" data-sort="updated">Last commit</button></div>
-    </div>
-    <div class="lg-body" role="rowgroup">
-      <div class="lg-row" role="row" data-repo="MeridianAlgo/Learn-Quant" data-name="learn-quant" data-stars="135" data-updated="2026-11-06">
-        <div class="lg-name" role="cell"><a href="https://github.com/MeridianAlgo/Learn-Quant" target="_blank" rel="noopener" class="notranslate" translate="no">Learn-Quant</a></div>
-        <div class="lg-desc" role="cell">Quant finance utilities in Python and JavaScript, commented line by line so beginners can follow along.</div>
-        <div class="lg-lang" role="cell"><i class="dot python"></i>Python</div>
-        <div class="lg-stars notranslate" role="cell" translate="no">135</div>
-        <div class="lg-date notranslate" role="cell" translate="no">Nov 2026</div>
-      </div>
-      <div class="lg-row" role="row" data-repo="MeridianAlgo/AraAI" data-name="araai" data-stars="20" data-updated="2026-08-20">
-        <div class="lg-name" role="cell"><a href="https://github.com/MeridianAlgo/AraAI" target="_blank" rel="noopener" class="notranslate" translate="no">AraAI</a></div>
-        <div class="lg-desc" role="cell">Machine learning for stock volatility prediction, trend forecasting, and portfolio optimization.</div>
-        <div class="lg-lang" role="cell"><i class="dot python"></i>Python</div>
-        <div class="lg-stars notranslate" role="cell" translate="no">20</div>
-        <div class="lg-date notranslate" role="cell" translate="no">Aug 2026</div>
-      </div>
-      <div class="lg-row" role="row" data-repo="MeridianAlgo/Cryptvault" data-name="cryptvault" data-stars="14" data-updated="2026-08-03">
-        <div class="lg-name" role="cell"><a href="https://github.com/MeridianAlgo/Cryptvault" target="_blank" rel="noopener" class="notranslate" translate="no">Cryptvault</a></div>
-        <div class="lg-desc" role="cell">Crypto analysis with ML price predictions, 50+ chart pattern detectors, and charts right in the terminal.</div>
-        <div class="lg-lang" role="cell"><i class="dot python"></i>Python</div>
-        <div class="lg-stars notranslate" role="cell" translate="no">14</div>
-        <div class="lg-date notranslate" role="cell" translate="no">Aug 2026</div>
-      </div>
-      <div class="lg-row" role="row" data-repo="MeridianAlgo/Pine-A-Script" data-name="pine-a-script" data-stars="11" data-updated="2026-06-30">
-        <div class="lg-name" role="cell"><a href="https://github.com/MeridianAlgo/Pine-A-Script" target="_blank" rel="noopener" class="notranslate" translate="no">Pine-A-Script</a></div>
-        <div class="lg-desc" role="cell">Converts TradingView Pine Script indicators (v5 and early v6) into JavaScript that runs on Node.js.</div>
-        <div class="lg-lang" role="cell"><i class="dot javascript"></i>JavaScript</div>
-        <div class="lg-stars notranslate" role="cell" translate="no">11</div>
-        <div class="lg-date notranslate" role="cell" translate="no">Jun 2026</div>
-      </div>
-      <div class="lg-row" role="row" data-repo="MeridianAlgo/FinAI" data-name="finai" data-stars="8" data-updated="2026-11-30">
-        <div class="lg-name" role="cell"><a href="https://github.com/MeridianAlgo/FinAI" target="_blank" rel="noopener" class="notranslate" translate="no">FinAI</a></div>
-        <div class="lg-desc" role="cell">Research toward our own language model for finance questions and market chat.</div>
-        <div class="lg-lang" role="cell"><i class="dot python"></i>Python</div>
-        <div class="lg-stars notranslate" role="cell" translate="no">8</div>
-        <div class="lg-date notranslate" role="cell" translate="no">Nov 2026</div>
-      </div>
-      <div class="lg-row" role="row" data-repo="MeridianAlgo/FinDB" data-name="findb" data-stars="2" data-updated="2026-08-13">
-        <div class="lg-name" role="cell"><a href="https://github.com/MeridianAlgo/FinDB" target="_blank" rel="noopener" class="notranslate" translate="no">FinDB</a></div>
-        <div class="lg-desc" role="cell">Pulls financial data from several sources into one database that refreshes itself every day.</div>
-        <div class="lg-lang" role="cell"><i class="dot python"></i>Python</div>
-        <div class="lg-stars notranslate" role="cell" translate="no">2</div>
-        <div class="lg-date notranslate" role="cell" translate="no">Aug 2026</div>
-      </div>
-      <div class="lg-row" role="row" data-repo="MeridianAlgo/UniGroth" data-name="unigroth" data-stars="1" data-updated="2026-11-13">
-        <div class="lg-name" role="cell"><a href="https://github.com/MeridianAlgo/UniGroth" target="_blank" rel="noopener" class="notranslate" translate="no">UniGroth</a></div>
-        <div class="lg-desc" role="cell">A Rust implementation of Groth16, the zero-knowledge proof system.</div>
-        <div class="lg-lang" role="cell"><i class="dot rust"></i>Rust</div>
-        <div class="lg-stars notranslate" role="cell" translate="no">1</div>
-        <div class="lg-date notranslate" role="cell" translate="no">Nov 2026</div>
-      </div>
-      <div class="lg-row" role="row" data-repo="MeridianAlgo/TickerAtlas" data-name="tickeratlas" data-stars="0" data-updated="2026-11-29">
-        <div class="lg-name" role="cell"><a href="https://github.com/MeridianAlgo/TickerAtlas" target="_blank" rel="noopener" class="notranslate" translate="no">TickerAtlas</a></div>
-        <div class="lg-desc" role="cell">Every listed stock in the world in one regularly refreshed list, exported in common formats.</div>
-        <div class="lg-lang" role="cell"><i class="dot python"></i>Python</div>
-        <div class="lg-stars notranslate" role="cell" translate="no">0</div>
-        <div class="lg-date notranslate" role="cell" translate="no">Nov 2026</div>
-      </div>
-      <div class="lg-row" role="row" data-repo="MeridianAlgo/Interlink" data-name="interlink" data-stars="0" data-updated="2026-11-14">
-        <div class="lg-name" role="cell"><a href="https://github.com/MeridianAlgo/Interlink" target="_blank" rel="noopener" class="notranslate" translate="no">Interlink</a></div>
-        <div class="lg-desc" role="cell">A protocol for passing data between blockchains, checked with zero-knowledge proofs.</div>
-        <div class="lg-lang" role="cell"><i class="dot rust"></i>Rust</div>
-        <div class="lg-stars notranslate" role="cell" translate="no">0</div>
-        <div class="lg-date notranslate" role="cell" translate="no">Nov 2026</div>
-      </div>
-      <div class="lg-row" role="row" data-repo="MeridianAlgo-Developer/LiteLayer" data-name="litelayer" data-stars="0" data-updated="2026-11-06">
-        <div class="lg-name" role="cell"><a href="https://github.com/MeridianAlgo-Developer/LiteLayer" target="_blank" rel="noopener" class="notranslate" translate="no">LiteLayer</a></div>
-        <div class="lg-desc" role="cell">A lightweight, secure storage layer for self-hosted NAS boxes.</div>
-        <div class="lg-lang" role="cell"><i class="dot python"></i>Python</div>
-        <div class="lg-stars notranslate" role="cell" translate="no">0</div>
-        <div class="lg-date notranslate" role="cell" translate="no">Nov 2026</div>
-      </div>
-      <div class="lg-row" role="row" data-repo="ishaanmanoor/Parallax" data-name="parallax" data-stars="0" data-updated="2026-11-29">
-        <div class="lg-name" role="cell"><a href="https://github.com/ishaanmanoor/Parallax" target="_blank" rel="noopener" class="notranslate" translate="no">Parallax</a></div>
-        <div class="lg-desc" role="cell">A news reader that lines up how 144 outlets across the political spectrum cover the same story, next to live market prices.</div>
-        <div class="lg-lang" role="cell"><i class="dot javascript"></i>JavaScript</div>
-        <div class="lg-stars notranslate" role="cell" translate="no">0</div>
-        <div class="lg-date notranslate" role="cell" translate="no">Nov 2026</div>
-      </div>
-      <div class="lg-row" role="row" data-repo="ishaanmanoor/ShareSecure" data-name="sharesecure" data-stars="0" data-updated="2026-11-29">
-        <div class="lg-name" role="cell"><a href="https://github.com/ishaanmanoor/ShareSecure" target="_blank" rel="noopener" class="notranslate" translate="no">ShareSecure</a></div>
-        <div class="lg-desc" role="cell">Share files through end-to-end encrypted links that erase the file when they expire. Runs on the web and as a desktop app.</div>
-        <div class="lg-lang" role="cell"><i class="dot javascript"></i>JavaScript</div>
-        <div class="lg-stars notranslate" role="cell" translate="no">0</div>
-        <div class="lg-date notranslate" role="cell" translate="no">Nov 2026</div>
-      </div>
-    </div>
-  </div>
-  <p class="more">See everything on GitHub: <a href="https://github.com/ishaanmanoor" target="_blank" rel="noopener">ishaanmanoor</a> and <a href="https://github.com/MeridianAlgo" target="_blank" rel="noopener">MeridianAlgo</a></p>
-</section>
+          <article class="job reveal" data-start="2026-09" data-end="present">
+            <p class="label">Sep 2026 — Present</p>
+            <div>
+              <h3>Analyst</h3>
+              <a
+                class="org"
+                href="https://linkedin.com/in/ishaan-manoor"
+                target="_blank"
+                rel="noopener"
+                >Venture Capital Association · Urbana, IL</a
+              >
+              <p class="body">
+                Selected through a competitive process with roughly a 25% acceptance rate. Train in
+                startup evaluation, market analysis, and investor-style thinking while researching
+                industries and early-stage companies.
+              </p>
+            </div>
+          </article>
 
-<section id="about" class="wrap section">
-  <h2 class="reveal">Education</h2>
-  <div class="edu">
-    <article class="edu-card reveal">
-      <p class="label accent">Gies College of Business</p>
-      <h3>University of Illinois Urbana-Champaign</h3>
-      <dl class="facts">
-        <div><dt class="label">Degree</dt><dd>B.S., Undeclared</dd></div>
-        <div><dt class="label">Expected</dt><dd>May 2030</dd></div>
-      </dl>
-    </article>
-    <article class="edu-card reveal">
-      <p class="label accent">High school</p>
-      <h3>Waubonsie Valley High School</h3>
-      <dl class="facts">
-        <div><dt class="label">Degree</dt><dd>High School Diploma</dd></div>
-        <div><dt class="label">Class of</dt><dd>2026</dd></div>
-      </dl>
-    </article>
-  </div>
+          <article class="job reveal" data-start="2026-03" data-end="2026-07">
+            <p class="label">Mar 2026 — Jul 2026</p>
+            <div>
+              <h3>Code Sensei / Code Instructor</h3>
+              <a class="org" href="https://www.codeninjas.com/" target="_blank" rel="noopener"
+                >Code Ninjas · Naperville, IL</a
+              >
+              <p class="body">
+                Mentored 50+ students weekly, ages 7–14, in coding and game development. Tailored
+                programming instruction to individual skill levels, strengthened problem-solving
+                skills, and delivered 10 regular parent progress updates each week.
+              </p>
+            </div>
+          </article>
 
-  <h2 class="reveal skills-head">Skills &amp; interests</h2>
-  <div class="skill-grid">
-    <div class="skill-group reveal">
-      <p class="label">Code &amp; tools</p>
-      <ul class="chips"><li>Python</li><li>JavaScript</li><li>HTML/CSS</li><li>Git</li></ul>
-    </div>
-    <div class="skill-group reveal">
-      <p class="label">Focus areas</p>
-      <ul class="chips"><li>Portfolio optimization</li><li>Financial modeling</li><li>Market research</li><li>Agentic AI</li></ul>
-    </div>
-    <div class="skill-group reveal">
-      <p class="label">Languages</p>
-      <p class="hint">Tap a language to view this site in it.</p>
-      <ul class="chips"><li><button type="button" data-lang="en">English (native)</button></li><li><button type="button" data-lang="kn">Kannada (native)</button></li><li><button type="button" data-lang="fr">French (working)</button></li></ul>
-    </div>
-  </div>
-</section>
+          <article class="job reveal" data-start="2025-06" data-end="2025-08">
+            <p class="label">Jun 2025 — Aug 2025</p>
+            <div>
+              <h3>Finance &amp; Accounts Intern</h3>
+              <a class="org" href="https://itriangle.in/" target="_blank" rel="noopener"
+                >iTriangle Infotech · Bengaluru, India</a
+              >
+              <p class="body">
+                Built monthly expense reports covering 200+ transactions across 8–10 departments and
+                flagged cost-saving opportunities within a $15,000 discretionary budget. Analyzed
+                COGS and cash flow for annual planning and reduced manual reporting time by about
+                25% through automation.
+              </p>
+            </div>
+          </article>
 
-</main>
+          <article class="job reveal" data-start="2024-01" data-end="present">
+            <p class="label">Jan 2024 — Present</p>
+            <div>
+              <h3>Co-Founder</h3>
+              <a
+                class="org"
+                href="https://linkedin.com/in/ishaan-manoor"
+                target="_blank"
+                rel="noopener"
+                >MeridianAlgo · Remote</a
+              >
+              <p class="body">
+                Lead open-source Python and JavaScript libraries implementing 5+ portfolio and risk
+                models. Run financial literacy workshops on budgeting, investing, and debt avoidance
+                with schools and youth groups.
+              </p>
+            </div>
+          </article>
 
-<footer id="contact" class="contact">
-  <div class="reveal">
-    <h2>Good ideas start with a hello. <span class="emoji">🤝</span></h2>
-    <p class="body">Let’s talk markets, build something cool, or swap ideas. I’m always up for a good conversation.</p>
-    <a class="email" href="mailto:ishaan.manoor@gmail.com">ishaan.manoor@gmail.com</a>
-    <nav class="links">
-      <a class="label" href="https://www.linkedin.com/in/ishaan-manoor" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="label" href="https://github.com/ishaanmanoor" target="_blank" rel="noopener">GitHub</a>
-      <a class="label" href="https://app.joinhandshake.com/profiles/ishaan-manoor" target="_blank" rel="noopener">Handshake</a>
-    </nav>
-    <p class="label copy">© 2026 Ishaan Manoor · Made with curiosity ✨</p>
-  </div>
-</footer>
+          <article class="job reveal" data-start="2023-01" data-end="2023-07">
+            <p class="label">Jan 2023 — Jul 2023</p>
+            <div>
+              <h3>Instructor</h3>
+              <a
+                class="org"
+                href="https://linkedin.com/in/ishaan-manoor"
+                target="_blank"
+                rel="noopener"
+                >STEMshala Enrichment Center · Illinois</a
+              >
+              <p class="body">
+                Taught Math, Science, Language Arts, and History through personalized sessions.
+                Built curriculum-aligned lesson plans with differentiated instruction and encouraged
+                critical thinking and problem-solving.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
 
-<a href="#top" class="to-top" id="toTop" aria-label="Back to top">
-  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 15V3M3.5 8.5L9 3l5.5 5.5" stroke="currentColor" stroke-width="2"/></svg>
-</a>
+      <section id="work" class="wrap section">
+        <div class="work-head reveal">
+          <h2>Open source work</h2>
+          <p class="body">
+            My own projects live on
+            <a href="https://github.com/ishaanmanoor" target="_blank" rel="noopener">my GitHub</a>,
+            and the rest come from
+            <a href="https://github.com/MeridianAlgo" target="_blank" rel="noopener">MeridianAlgo</a
+            >, the open-source group I co-founded in 2024. Star counts and commit dates come
+            straight from GitHub. Click a column to sort.
+          </p>
+        </div>
+        <div class="ledger reveal" role="table" aria-label="Open source projects">
+          <div class="lg-head" role="row">
+            <div role="columnheader" aria-sort="none">
+              <button type="button" data-sort="name">Project</button>
+            </div>
+            <div role="columnheader">What it does</div>
+            <div role="columnheader">Language</div>
+            <div role="columnheader" aria-sort="descending">
+              <button type="button" data-sort="stars">Stars</button>
+            </div>
+            <div role="columnheader" aria-sort="none">
+              <button type="button" data-sort="updated">Last commit</button>
+            </div>
+          </div>
+          <div class="lg-body" role="rowgroup">
+            <div
+              class="lg-row"
+              role="row"
+              data-repo="MeridianAlgo/Learn-Quant"
+              data-name="learn-quant"
+              data-stars="135"
+              data-updated="2026-11-06"
+            >
+              <div class="lg-name" role="cell">
+                <a
+                  href="https://github.com/MeridianAlgo/Learn-Quant"
+                  target="_blank"
+                  rel="noopener"
+                  class="notranslate"
+                  translate="no"
+                  >Learn-Quant</a
+                >
+              </div>
+              <div class="lg-desc" role="cell">
+                Quant finance utilities in Python and JavaScript, commented line by line so
+                beginners can follow along.
+              </div>
+              <div class="lg-lang" role="cell"><i class="dot python"></i>Python</div>
+              <div class="lg-stars notranslate" role="cell" translate="no">135</div>
+              <div class="lg-date notranslate" role="cell" translate="no">Nov 2026</div>
+            </div>
+            <div
+              class="lg-row"
+              role="row"
+              data-repo="MeridianAlgo/AraAI"
+              data-name="araai"
+              data-stars="20"
+              data-updated="2026-08-20"
+            >
+              <div class="lg-name" role="cell">
+                <a
+                  href="https://github.com/MeridianAlgo/AraAI"
+                  target="_blank"
+                  rel="noopener"
+                  class="notranslate"
+                  translate="no"
+                  >AraAI</a
+                >
+              </div>
+              <div class="lg-desc" role="cell">
+                Machine learning for stock volatility prediction, trend forecasting, and portfolio
+                optimization.
+              </div>
+              <div class="lg-lang" role="cell"><i class="dot python"></i>Python</div>
+              <div class="lg-stars notranslate" role="cell" translate="no">20</div>
+              <div class="lg-date notranslate" role="cell" translate="no">Aug 2026</div>
+            </div>
+            <div
+              class="lg-row"
+              role="row"
+              data-repo="MeridianAlgo/Cryptvault"
+              data-name="cryptvault"
+              data-stars="14"
+              data-updated="2026-08-03"
+            >
+              <div class="lg-name" role="cell">
+                <a
+                  href="https://github.com/MeridianAlgo/Cryptvault"
+                  target="_blank"
+                  rel="noopener"
+                  class="notranslate"
+                  translate="no"
+                  >Cryptvault</a
+                >
+              </div>
+              <div class="lg-desc" role="cell">
+                Crypto analysis with ML price predictions, 50+ chart pattern detectors, and charts
+                right in the terminal.
+              </div>
+              <div class="lg-lang" role="cell"><i class="dot python"></i>Python</div>
+              <div class="lg-stars notranslate" role="cell" translate="no">14</div>
+              <div class="lg-date notranslate" role="cell" translate="no">Aug 2026</div>
+            </div>
+            <div
+              class="lg-row"
+              role="row"
+              data-repo="MeridianAlgo/Pine-A-Script"
+              data-name="pine-a-script"
+              data-stars="11"
+              data-updated="2026-06-30"
+            >
+              <div class="lg-name" role="cell">
+                <a
+                  href="https://github.com/MeridianAlgo/Pine-A-Script"
+                  target="_blank"
+                  rel="noopener"
+                  class="notranslate"
+                  translate="no"
+                  >Pine-A-Script</a
+                >
+              </div>
+              <div class="lg-desc" role="cell">
+                Converts TradingView Pine Script indicators (v5 and early v6) into JavaScript that
+                runs on Node.js.
+              </div>
+              <div class="lg-lang" role="cell"><i class="dot javascript"></i>JavaScript</div>
+              <div class="lg-stars notranslate" role="cell" translate="no">11</div>
+              <div class="lg-date notranslate" role="cell" translate="no">Jun 2026</div>
+            </div>
+            <div
+              class="lg-row"
+              role="row"
+              data-repo="MeridianAlgo/FinAI"
+              data-name="finai"
+              data-stars="8"
+              data-updated="2026-11-30"
+            >
+              <div class="lg-name" role="cell">
+                <a
+                  href="https://github.com/MeridianAlgo/FinAI"
+                  target="_blank"
+                  rel="noopener"
+                  class="notranslate"
+                  translate="no"
+                  >FinAI</a
+                >
+              </div>
+              <div class="lg-desc" role="cell">
+                Research toward our own language model for finance questions and market chat.
+              </div>
+              <div class="lg-lang" role="cell"><i class="dot python"></i>Python</div>
+              <div class="lg-stars notranslate" role="cell" translate="no">8</div>
+              <div class="lg-date notranslate" role="cell" translate="no">Nov 2026</div>
+            </div>
+            <div
+              class="lg-row"
+              role="row"
+              data-repo="MeridianAlgo/FinDB"
+              data-name="findb"
+              data-stars="2"
+              data-updated="2026-08-13"
+            >
+              <div class="lg-name" role="cell">
+                <a
+                  href="https://github.com/MeridianAlgo/FinDB"
+                  target="_blank"
+                  rel="noopener"
+                  class="notranslate"
+                  translate="no"
+                  >FinDB</a
+                >
+              </div>
+              <div class="lg-desc" role="cell">
+                Pulls financial data from several sources into one database that refreshes itself
+                every day.
+              </div>
+              <div class="lg-lang" role="cell"><i class="dot python"></i>Python</div>
+              <div class="lg-stars notranslate" role="cell" translate="no">2</div>
+              <div class="lg-date notranslate" role="cell" translate="no">Aug 2026</div>
+            </div>
+            <div
+              class="lg-row"
+              role="row"
+              data-repo="MeridianAlgo/UniGroth"
+              data-name="unigroth"
+              data-stars="1"
+              data-updated="2026-11-13"
+            >
+              <div class="lg-name" role="cell">
+                <a
+                  href="https://github.com/MeridianAlgo/UniGroth"
+                  target="_blank"
+                  rel="noopener"
+                  class="notranslate"
+                  translate="no"
+                  >UniGroth</a
+                >
+              </div>
+              <div class="lg-desc" role="cell">
+                A Rust implementation of Groth16, the zero-knowledge proof system.
+              </div>
+              <div class="lg-lang" role="cell"><i class="dot rust"></i>Rust</div>
+              <div class="lg-stars notranslate" role="cell" translate="no">1</div>
+              <div class="lg-date notranslate" role="cell" translate="no">Nov 2026</div>
+            </div>
+            <div
+              class="lg-row"
+              role="row"
+              data-repo="MeridianAlgo/TickerAtlas"
+              data-name="tickeratlas"
+              data-stars="0"
+              data-updated="2026-11-29"
+            >
+              <div class="lg-name" role="cell">
+                <a
+                  href="https://github.com/MeridianAlgo/TickerAtlas"
+                  target="_blank"
+                  rel="noopener"
+                  class="notranslate"
+                  translate="no"
+                  >TickerAtlas</a
+                >
+              </div>
+              <div class="lg-desc" role="cell">
+                Every listed stock in the world in one regularly refreshed list, exported in common
+                formats.
+              </div>
+              <div class="lg-lang" role="cell"><i class="dot python"></i>Python</div>
+              <div class="lg-stars notranslate" role="cell" translate="no">0</div>
+              <div class="lg-date notranslate" role="cell" translate="no">Nov 2026</div>
+            </div>
+            <div
+              class="lg-row"
+              role="row"
+              data-repo="MeridianAlgo/Interlink"
+              data-name="interlink"
+              data-stars="0"
+              data-updated="2026-11-14"
+            >
+              <div class="lg-name" role="cell">
+                <a
+                  href="https://github.com/MeridianAlgo/Interlink"
+                  target="_blank"
+                  rel="noopener"
+                  class="notranslate"
+                  translate="no"
+                  >Interlink</a
+                >
+              </div>
+              <div class="lg-desc" role="cell">
+                A protocol for passing data between blockchains, checked with zero-knowledge proofs.
+              </div>
+              <div class="lg-lang" role="cell"><i class="dot rust"></i>Rust</div>
+              <div class="lg-stars notranslate" role="cell" translate="no">0</div>
+              <div class="lg-date notranslate" role="cell" translate="no">Nov 2026</div>
+            </div>
+            <div
+              class="lg-row"
+              role="row"
+              data-repo="MeridianAlgo-Developer/LiteLayer"
+              data-name="litelayer"
+              data-stars="0"
+              data-updated="2026-11-06"
+            >
+              <div class="lg-name" role="cell">
+                <a
+                  href="https://github.com/MeridianAlgo-Developer/LiteLayer"
+                  target="_blank"
+                  rel="noopener"
+                  class="notranslate"
+                  translate="no"
+                  >LiteLayer</a
+                >
+              </div>
+              <div class="lg-desc" role="cell">
+                A lightweight, secure storage layer for self-hosted NAS boxes.
+              </div>
+              <div class="lg-lang" role="cell"><i class="dot python"></i>Python</div>
+              <div class="lg-stars notranslate" role="cell" translate="no">0</div>
+              <div class="lg-date notranslate" role="cell" translate="no">Nov 2026</div>
+            </div>
+            <div
+              class="lg-row"
+              role="row"
+              data-repo="ishaanmanoor/Parallax"
+              data-name="parallax"
+              data-stars="0"
+              data-updated="2026-11-29"
+            >
+              <div class="lg-name" role="cell">
+                <a
+                  href="https://github.com/ishaanmanoor/Parallax"
+                  target="_blank"
+                  rel="noopener"
+                  class="notranslate"
+                  translate="no"
+                  >Parallax</a
+                >
+              </div>
+              <div class="lg-desc" role="cell">
+                A news reader that lines up how 144 outlets across the political spectrum cover the
+                same story, next to live market prices.
+              </div>
+              <div class="lg-lang" role="cell"><i class="dot javascript"></i>JavaScript</div>
+              <div class="lg-stars notranslate" role="cell" translate="no">0</div>
+              <div class="lg-date notranslate" role="cell" translate="no">Nov 2026</div>
+            </div>
+            <div
+              class="lg-row"
+              role="row"
+              data-repo="ishaanmanoor/ShareSecure"
+              data-name="sharesecure"
+              data-stars="0"
+              data-updated="2026-11-29"
+            >
+              <div class="lg-name" role="cell">
+                <a
+                  href="https://github.com/ishaanmanoor/ShareSecure"
+                  target="_blank"
+                  rel="noopener"
+                  class="notranslate"
+                  translate="no"
+                  >ShareSecure</a
+                >
+              </div>
+              <div class="lg-desc" role="cell">
+                Share files through end-to-end encrypted links that erase the file when they expire.
+                Runs on the web and as a desktop app.
+              </div>
+              <div class="lg-lang" role="cell"><i class="dot javascript"></i>JavaScript</div>
+              <div class="lg-stars notranslate" role="cell" translate="no">0</div>
+              <div class="lg-date notranslate" role="cell" translate="no">Nov 2026</div>
+            </div>
+          </div>
+        </div>
+        <p class="more">
+          See everything on GitHub:
+          <a href="https://github.com/ishaanmanoor" target="_blank" rel="noopener">ishaanmanoor</a>
+          and
+          <a href="https://github.com/MeridianAlgo" target="_blank" rel="noopener">MeridianAlgo</a>
+        </p>
+      </section>
 
-<script src="i18n.js?v=2"></script>
-<script src="script.js?v=14"></script>
-</body>
+      <section id="about" class="wrap section">
+        <h2 class="reveal">Education</h2>
+        <div class="edu">
+          <article class="edu-card reveal">
+            <p class="label accent">Gies College of Business</p>
+            <h3>University of Illinois Urbana-Champaign</h3>
+            <dl class="facts">
+              <div>
+                <dt class="label">Degree</dt>
+                <dd>B.S., Undeclared</dd>
+              </div>
+              <div>
+                <dt class="label">Expected</dt>
+                <dd>May 2030</dd>
+              </div>
+            </dl>
+          </article>
+          <article class="edu-card reveal">
+            <p class="label accent">High school</p>
+            <h3>Waubonsie Valley High School</h3>
+            <dl class="facts">
+              <div>
+                <dt class="label">Degree</dt>
+                <dd>High School Diploma</dd>
+              </div>
+              <div>
+                <dt class="label">Class of</dt>
+                <dd>2026</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+
+        <h2 class="reveal skills-head">Skills &amp; interests</h2>
+        <div class="skill-grid">
+          <div class="skill-group reveal">
+            <p class="label">Code &amp; tools</p>
+            <ul class="chips">
+              <li>Python</li>
+              <li>JavaScript</li>
+              <li>HTML/CSS</li>
+              <li>Git</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <p class="label">Focus areas</p>
+            <ul class="chips">
+              <li>Portfolio optimization</li>
+              <li>Financial modeling</li>
+              <li>Market research</li>
+              <li>Agentic AI</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <p class="label">Languages</p>
+            <p class="hint">Tap a language to view this site in it.</p>
+            <ul class="chips">
+              <li><button type="button" data-lang="en">English (native)</button></li>
+              <li><button type="button" data-lang="kn">Kannada (native)</button></li>
+              <li><button type="button" data-lang="fr">French (working)</button></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="contact">
+      <div class="reveal">
+        <h2>Good ideas start with a hello. <span class="emoji">🤝</span></h2>
+        <p class="body">
+          Let’s talk markets, build something cool, or swap ideas. I’m always up for a good
+          conversation.
+        </p>
+        <a class="email" href="mailto:ishaan.manoor@gmail.com">ishaan.manoor@gmail.com</a>
+        <nav class="links" aria-label="Contact links">
+          <a
+            class="label"
+            href="https://www.linkedin.com/in/ishaan-manoor"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn</a
+          >
+          <a class="label" href="https://github.com/ishaanmanoor" target="_blank" rel="noopener"
+            >GitHub</a
+          >
+          <a
+            class="label"
+            href="https://app.joinhandshake.com/profiles/ishaan-manoor"
+            target="_blank"
+            rel="noopener"
+            >Handshake</a
+          >
+        </nav>
+        <p class="label copy">© 2026 Ishaan Manoor · Made with curiosity ✨</p>
+      </div>
+    </footer>
+
+    <a href="#top" class="to-top" id="toTop" aria-label="Back to top">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <path d="M9 15V3M3.5 8.5L9 3l5.5 5.5" stroke="currentColor" stroke-width="2" />
+      </svg>
+    </a>
+
+    <script src="i18n.js?v=2"></script>
+    <script src="script.js?v=14"></script>
+  </body>
 </html>

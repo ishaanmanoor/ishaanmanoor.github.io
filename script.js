@@ -1,65 +1,107 @@
 // Fade sections in as they scroll into view, matching the Framer reveal.
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add('in');
-    io.unobserve(e.target);
-  });
-}, { rootMargin: '0px 0px -8% 0px' });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+const io = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    });
+  },
+  { rootMargin: '0px 0px -8% 0px' },
+);
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
 // Open source table: sortable columns, with stars and commit dates refreshed from GitHub.
 const ledger = document.querySelector('.ledger');
 if (ledger) {
   const body = ledger.querySelector('.lg-body');
   const rows = () => [...body.children];
-  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const MONTHS = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
   let sortKey = 'stars';
 
   function sort(key) {
     sortKey = key;
     const cmp = {
       name: (x, y) => x.dataset.name.localeCompare(y.dataset.name),
-      stars: (x, y) => y.dataset.stars - x.dataset.stars || y.dataset.updated.localeCompare(x.dataset.updated),
-      updated: (x, y) => y.dataset.updated.localeCompare(x.dataset.updated)
+      stars: (x, y) =>
+        y.dataset.stars - x.dataset.stars || y.dataset.updated.localeCompare(x.dataset.updated),
+      updated: (x, y) => y.dataset.updated.localeCompare(x.dataset.updated),
     }[key];
-    rows().sort(cmp).forEach(r => body.appendChild(r));
-    ledger.querySelectorAll('[data-sort]').forEach(b => {
-      b.parentNode.setAttribute('aria-sort', b.dataset.sort === key ? (key === 'name' ? 'ascending' : 'descending') : 'none');
+    rows()
+      .sort(cmp)
+      .forEach((r) => body.appendChild(r));
+    ledger.querySelectorAll('[data-sort]').forEach((b) => {
+      b.parentNode.setAttribute(
+        'aria-sort',
+        b.dataset.sort === key ? (key === 'name' ? 'ascending' : 'descending') : 'none',
+      );
     });
   }
-  ledger.querySelectorAll('[data-sort]').forEach(b => b.addEventListener('click', () => sort(b.dataset.sort)));
+  ledger
+    .querySelectorAll('[data-sort]')
+    .forEach((b) => b.addEventListener('click', () => sort(b.dataset.sort)));
 
   function apply(repos) {
-    const byName = new Map(repos.map(r => [r.full_name.toLowerCase(), r]));
-    rows().forEach(row => {
+    const byName = new Map(repos.map((r) => [r.full_name.toLowerCase(), r]));
+    rows().forEach((row) => {
       const r = byName.get(row.dataset.repo.toLowerCase());
       if (!r) return;
       row.dataset.stars = r.stargazers_count;
       row.dataset.updated = r.pushed_at.slice(0, 10);
       row.querySelector('.lg-stars').textContent = r.stargazers_count;
       const d = new Date(r.pushed_at);
-      row.querySelector('.lg-date').textContent = MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+      row.querySelector('.lg-date').textContent =
+        MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
     });
     sort(sortKey);
   }
 
   // One request per org; cached for the visit so the 60 per hour GitHub API limit is never a problem.
-  const orgs = [...new Set(rows().map(r => r.dataset.repo.split('/')[0]))];
+  const orgs = [...new Set(rows().map((r) => r.dataset.repo.split('/')[0]))];
   const cached = sessionStorage.getItem('repos');
   if (cached) apply(JSON.parse(cached));
-  else Promise.all(orgs.map(o => fetch('https://api.github.com/users/' + o + '/repos?per_page=100&type=owner').then(r => (r.ok ? r.json() : []))))
-    .then(lists => {
-      const repos = lists.flat().map(r => ({ full_name: r.full_name, stargazers_count: r.stargazers_count, pushed_at: r.pushed_at }));
-      if (!repos.length) return;
-      sessionStorage.setItem('repos', JSON.stringify(repos));
-      apply(repos);
-    })
-    .catch(() => {});
+  else
+    Promise.all(
+      orgs.map((o) =>
+        fetch('https://api.github.com/users/' + o + '/repos?per_page=100&type=owner').then((r) =>
+          r.ok ? r.json() : [],
+        ),
+      ),
+    )
+      .then((lists) => {
+        const repos = lists.flat().map((r) => ({
+          full_name: r.full_name,
+          stargazers_count: r.stargazers_count,
+          pushed_at: r.pushed_at,
+        }));
+        if (!repos.length) return;
+        sessionStorage.setItem('repos', JSON.stringify(repos));
+        apply(repos);
+      })
+      .catch(() => {});
 }
 
 // Update the tab title to match the section in view.
-const TITLES = [['top', 'Home'], ['experience', 'Experience'], ['work', 'Open Source'], ['about', 'About'], ['contact', 'Contact']];
+const TITLES = [
+  ['top', 'Home'],
+  ['experience', 'Experience'],
+  ['work', 'Open Source'],
+  ['about', 'About'],
+  ['contact', 'Contact'],
+];
 function updateTitle() {
   const mid = window.innerHeight * 0.4;
   let name = TITLES[0][1];
@@ -78,10 +120,18 @@ updateTitle();
 const rm = document.getElementById('resumeMenu');
 if (rm) {
   const btn = rm.querySelector('button');
-  const set = on => { rm.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); };
-  btn.addEventListener('click', e => { e.stopPropagation(); set(!rm.classList.contains('open')); });
+  const set = (on) => {
+    rm.classList.toggle('open', on);
+    btn.setAttribute('aria-expanded', on);
+  };
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    set(!rm.classList.contains('open'));
+  });
   document.addEventListener('click', () => set(false));
-  addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') set(false);
+  });
 }
 
 // Floating back-to-top arrow appears after scrolling past the hero.
@@ -100,43 +150,75 @@ if (toTop) {
   if (!container || !jobs.length) return;
   const now = new Date();
   const nowIdx = now.getFullYear() * 12 + now.getMonth();
-  const idx = v => {
+  const idx = (v) => {
     if (v === 'present') return nowIdx;
     const [y, m] = v.split('-').map(Number);
     return y * 12 + m - 1;
   };
-  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const fmt = n => MONTHS[n % 12] + ' ' + Math.floor(n / 12);
-  const dur = n => {
-    const y = Math.floor(n / 12), m = n % 12;
+  const MONTHS = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+  const fmt = (n) => MONTHS[n % 12] + ' ' + Math.floor(n / 12);
+  const dur = (n) => {
+    const y = Math.floor(n / 12),
+      m = n % 12;
     return [y && y + ' yr', m && m + ' mo'].filter(Boolean).join(' ') || '1 mo';
   };
-  const first = Math.min(...jobs.map(j => idx(j.dataset.start)));
-  const y0 = Math.floor(first / 12), y1 = now.getFullYear();
-  const years = y1 - y0 + 1, total = years * 12, base = y0 * 12;
-  const pct = n => (n - base) / total * 100;
+  const first = Math.min(...jobs.map((j) => idx(j.dataset.start)));
+  const y0 = Math.floor(first / 12),
+    y1 = now.getFullYear();
+  const years = y1 - y0 + 1,
+    total = years * 12,
+    base = y0 * 12;
+  const pct = (n) => ((n - base) / total) * 100;
 
-  const rows = jobs.map(j => {
-    const s = idx(j.dataset.start), e = idx(j.dataset.end), ongoing = j.dataset.end === 'present';
+  const rows = jobs.map((j) => {
+    const s = idx(j.dataset.start),
+      e = idx(j.dataset.end),
+      ongoing = j.dataset.end === 'present';
     return {
-      j, s, e, ongoing,
+      j,
+      s,
+      e,
+      ongoing,
       role: j.querySelector('h3').textContent,
       orgFull: j.querySelector('.org').textContent,
       org: j.querySelector('.org').textContent.split(' · ')[0],
-      range: fmt(s) + ' — ' + (ongoing ? 'Present' : fmt(e)) + ' · ' + dur(e - s + 1)
+      range: fmt(s) + ' — ' + (ongoing ? 'Present' : fmt(e)) + ' · ' + dur(e - s + 1),
     };
   });
 
   // ---- Chart ----
   const g = document.createElement('div');
   g.className = 'gantt reveal';
-  const yrs = Array.from({ length: years }, (_, k) => '<span class="' + (k % 2 ? 'alt' : '') + '">' + (y0 + k) + '</span>').join('');
+  const yrs = Array.from(
+    { length: years },
+    (_, k) => '<span class="' + (k % 2 ? 'alt' : '') + '">' + (y0 + k) + '</span>',
+  ).join('');
   g.innerHTML =
-    '<div class="g-head"><div></div><div class="g-years">' + yrs + '</div></div>' +
-    '<div class="g-body"><div class="g-labels"></div><div class="g-plot" style="--years:' + years + '"><div class="g-rows"></div>' +
-    '<div class="g-today" style="left:' + pct(nowIdx + 0.5) + '%"><span>Today</span></div></div></div>' +
+    '<div class="g-head"><div></div><div class="g-years">' +
+    yrs +
+    '</div></div>' +
+    '<div class="g-body"><div class="g-labels"></div><div class="g-plot" style="--years:' +
+    years +
+    '"><div class="g-rows"></div>' +
+    '<div class="g-today" style="left:' +
+    pct(nowIdx + 0.5) +
+    '%"><span>Today</span></div></div></div>' +
     '<p class="g-hint">Click any role to see what I did there.</p>';
-  const labels = g.querySelector('.g-labels'), plot = g.querySelector('.g-rows');
+  const labels = g.querySelector('.g-labels'),
+    plot = g.querySelector('.g-rows');
   rows.forEach((r, n) => {
     const l = document.createElement('button');
     l.type = 'button';
@@ -151,17 +233,22 @@ if (toTop) {
     bar.type = 'button';
     bar.className = 'g-bar' + (r.ongoing ? ' on' : '');
     bar.style.left = pct(r.s) + '%';
-    bar.style.width = (r.e - r.s + 1) / total * 100 + '%';
+    bar.style.width = ((r.e - r.s + 1) / total) * 100 + '%';
     bar.title = r.role + ' · ' + r.range;
     bar.setAttribute('aria-label', r.role + ', ' + r.range);
     if ((r.e - r.s + 1) / total > 0.06) bar.textContent = dur(r.e - r.s + 1);
-    const on = v => { bar.classList.toggle('hl', v); l.classList.toggle('hl', v); };
-    [bar, l].forEach(el => {
+    const on = (v) => {
+      bar.classList.toggle('hl', v);
+      l.classList.toggle('hl', v);
+    };
+    [bar, l].forEach((el) => {
       el.addEventListener('mouseenter', () => on(true));
       el.addEventListener('mouseleave', () => on(false));
       el.addEventListener('click', () => open(n));
     });
-    row.addEventListener('click', e => { if (e.target === row) open(n); });
+    row.addEventListener('click', (e) => {
+      if (e.target === row) open(n);
+    });
     row.appendChild(bar);
     plot.appendChild(row);
   });
@@ -183,7 +270,8 @@ if (toTop) {
     '</div>';
   document.body.appendChild(modal);
   const card = modal.querySelector('.modal-card');
-  let cur = 0, lastFocus = null;
+  let cur = 0,
+    lastFocus = null;
 
   function fill(n) {
     cur = (n + rows.length) % rows.length;
@@ -201,10 +289,10 @@ if (toTop) {
     }
     const body = card.querySelector('[data-m-body]');
     body.innerHTML = '';
-    r.j.querySelectorAll('.body, ul').forEach(el => body.appendChild(el.cloneNode(true)));
+    r.j.querySelectorAll('.body, ul').forEach((el) => body.appendChild(el.cloneNode(true)));
     const ph = card.querySelector('[data-m-photos]');
     ph.innerHTML = '';
-    r.j.querySelectorAll('.job-photos img').forEach(img => {
+    r.j.querySelectorAll('.job-photos img').forEach((img) => {
       const c = img.cloneNode(true);
       c.loading = 'lazy';
       ph.appendChild(c);
@@ -223,14 +311,18 @@ if (toTop) {
   function close() {
     modal.classList.remove('show');
     document.documentElement.classList.remove('modal-open');
-    setTimeout(() => { modal.hidden = true; }, 220);
+    setTimeout(() => {
+      modal.hidden = true;
+    }, 220);
     if (lastFocus) lastFocus.focus();
   }
-  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) close();
+  });
   modal.querySelector('.modal-x').addEventListener('click', close);
   modal.querySelector('[data-m-prev]').addEventListener('click', () => fill(cur - 1));
   modal.querySelector('[data-m-next]').addEventListener('click', () => fill(cur + 1));
-  addEventListener('keydown', e => {
+  addEventListener('keydown', (e) => {
     if (modal.hidden) return;
     if (e.key === 'Escape') close();
     if (e.key === 'ArrowLeft') fill(cur - 1);
